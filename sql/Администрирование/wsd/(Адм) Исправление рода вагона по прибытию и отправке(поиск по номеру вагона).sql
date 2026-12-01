@@ -1,9 +1,8 @@
 use [KRR-PA-CNT-Railway]
 
-declare @num int = 64254758 
+declare @num int = 29134921 -- Номер вагона для поиска и правки 
 
-
-
+select N'СПРАВОЧНИК ПО ВАГОНУ'
 SELECT TOP (1000) [num]
       ,[id_countrys]
       ,[id_genus]
@@ -37,19 +36,22 @@ SELECT TOP (1000) [num]
   declare @id_countrys int = (SELECT [id_countrys]FROM [KRR-PA-CNT-Railway].[IDS].[Directory_Wagons] where num =@num);
   declare @id_genus int = (SELECT [id_genus] FROM [KRR-PA-CNT-Railway].[IDS].[Directory_Wagons] where num =@num);
 
-  select @id_countrys,@id_genus
+  select @id_countrys as 'Код страны',@id_genus as 'Род вагона'
 
+--************************************************
+--> Правка документа по прибытию
 UPDATE [IDS].[Arrival_UZ_Vagon]
    SET [id_countrys] = @id_countrys
       ,[id_genus] = @id_genus
 WHERE num=@num 
-
+--> Правка документа по отправке
 UPDATE [IDS].[Outgoing_UZ_Vagon]
    SET [id_countrys] = @id_countrys
       ,[id_genus] = @id_genus
 WHERE num=@num 
-
-  SELECT [id]
+--************************************************
+select N'СПРАВОЧНИК РОД ВАГОНОВ'
+SELECT [id]
       ,[abbr_ru]
       ,[genus_ru]
       ,[abbr_en]
@@ -61,7 +63,7 @@ WHERE num=@num
       ,[change]
       ,[change_user]
   FROM [KRR-PA-CNT-Railway].[IDS].[Directory_GenusWagons]
-
+select N'ДОКУМЕНТ ПО ВСЕМ ПРИБЫТИЯМ'
 SELECT TOP (1000) [id]
       ,[id_document]
       ,[num]
@@ -110,7 +112,7 @@ SELECT TOP (1000) [id]
       --,[id_wagons_rent_arrival]
   FROM [KRR-PA-CNT-Railway].[IDS].[Arrival_UZ_Vagon]
   where num=@num 
-
+select N'ДОКУМЕНТ ПО ВСЕМ ОТПРАВКАМ'
 SELECT TOP (1000) [id]
       ,[id_document]
       ,[num]

@@ -22,10 +22,10 @@ SELECT TOP (1000) [id]
       ,[change]
       ,[change_user]
   FROM [IDS].[ArrivalSostav]
-  where [num_doc] = 514
+  where [num_doc] = 1458  
  order by 1 desc
 
- declare @id_sostav bigint = 378038
+ declare @id_sostav bigint = 402002
 
   SELECT [id]
       ,[id_document]
@@ -74,7 +74,9 @@ SELECT TOP (1000) [id]
       ,[pay_summa]
       ,[id_wagons_rent_arrival]
   FROM [KRR-PA-CNT-Railway].[IDS].[Arrival_UZ_Vagon]
-  where [id] in (select id_arrival_uz_vagon FROM [KRR-PA-CNT-Railway].[IDS].[ArrivalCars] where [id_arrival] = @id_sostav and [num] in (63208300,63010276,63006472,63190615,63010037))
+  where [id] in (select id_arrival_uz_vagon FROM [KRR-PA-CNT-Railway].[IDS].[ArrivalCars] where [id_arrival] = @id_sostav 
+  and [num] in (68140672)
+  )
 
   SELECT [id]
       ,[id_doc_uz]
@@ -108,7 +110,7 @@ SELECT TOP (1000) [id]
       ,[calc_payer_user]
   FROM [KRR-PA-CNT-Railway].[IDS].[Arrival_UZ_Document]
   where id in (select [id_document] FROM [IDS].[Arrival_UZ_Vagon]
-  where [id] in (select id_arrival_uz_vagon FROM [IDS].[ArrivalCars] where [id_arrival] = @id_sostav and [num] in (63208300,63010276,63006472,63190615,63010037)))
+  where [id] in (select id_arrival_uz_vagon FROM [IDS].[ArrivalCars] where [id_arrival] = @id_sostav and [num] in (63462675,60495280,60225463,55076673,54023544,63515852)))
 
     SELECT TOP (1000) [num_doc]
       ,[revision]
@@ -123,4 +125,4 @@ SELECT TOP (1000) [id]
   FROM [KRR-PA-CNT-Railway].[IDS].[UZ_DOC]
   where [num_doc] in (  SELECT  [id_doc_uz] FROM [IDS].[Arrival_UZ_Document]
   where id in (select [id_document] FROM [IDS].[Arrival_UZ_Vagon]
-  where [id] in (select id_arrival_uz_vagon FROM [IDS].[ArrivalCars] where [id_arrival] = @id_sostav and [num] in (63208300,63010276,63006472,63190615,63010037))))
+  where [id] in (select id_arrival_uz_vagon FROM [IDS].[ArrivalCars] where [id_arrival] = @id_sostav and [num] in (63462675,60495280,60225463,55076673,54023544,63515852))))
