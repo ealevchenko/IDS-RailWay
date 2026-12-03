@@ -188,6 +188,7 @@
             'ttdr_field_outgoing_cars_outgoing_uz_document_to_inlandrailway_abbr': 'Дорога ОТПР',
             'ttdr_field_outgoing_cars_outgoing_uz_document_code_border_checkpoint': '(ЭПД) Код погранперехода',
             'ttdr_field_outgoing_cars_outgoing_uz_document_border_checkpoint_station_name': '(ЭПД) Погранпереход',
+            'ttdr_field_outgoing_cars_outgoing_uz_document_cross_date': '(ЭПД) Дата перехода',
             'ttdr_field_outgoing_cars_outgoing_uz_document_code_consignee': '(ЭПД) Код грузополучателя',
             'ttdr_field_outgoing_cars_outgoing_uz_document_consignee_name': '(ЭПД) Грузополучатель',
             'ttdr_field_outgoing_cars_outgoing_uz_document_code_payer': '(ЭПД) Код плат ОТПР',
@@ -629,6 +630,7 @@
             'ttdr_field_outgoing_cars_outgoing_uz_document_to_inlandrailway_abbr': 'Дорога ОТПР',
             'ttdr_field_outgoing_cars_outgoing_uz_document_code_border_checkpoint': '(ЭПД) Код погранперехода',
             'ttdr_field_outgoing_cars_outgoing_uz_document_border_checkpoint_station_name': '(ЭПД) Погранпереход',
+            'ttdr_field_outgoing_cars_outgoing_uz_document_cross_date': '(ЭПД) Дата перехода',
             'ttdr_field_outgoing_cars_outgoing_uz_document_code_consignee': '(ЭПД) Код грузополучателя',
             'ttdr_field_outgoing_cars_outgoing_uz_document_consignee_name': '(ЭПД) Грузополучатель',
             'ttdr_field_outgoing_cars_outgoing_uz_document_code_payer': '(ЭПД) Код плат ОТПР',
@@ -2345,6 +2347,14 @@
             },
             className: 'dt-body-left shorten mw-100',
             title: langView('ttdr_field_outgoing_cars_outgoing_uz_document_border_checkpoint_station_name', App.Langs), width: "100px", orderable: true, searchable: true
+        },
+        {
+            field: 'outgoing_cars_outgoing_uz_document_cross_date',
+            data: function (row, type, val, meta) {
+                return row.outgoing_uz_document_cross_date !== null ? moment(row.outgoing_uz_document_cross_date).format(format_datetime_ru) : null;
+            },
+            className: 'dt-body-left shorten mw-100',
+            title: langView('ttdr_field_outgoing_cars_outgoing_uz_document_cross_date', App.Langs), width: "50px", orderable: true, searchable: true
         },
         // Грузополучатель (по отправке)(Обновленный с ЭПД)
         {
@@ -4423,7 +4433,8 @@
         collums.push({ field: 'outgoing_cars_outgoing_uz_document_to_inlandrailway_name', title: null, class: 'epd' });
         collums.push({ field: 'outgoing_cars_outgoing_uz_document_code_border_checkpoint', title: null, class: 'epd' });    //
         collums.push({ field: 'outgoing_cars_outgoing_uz_document_border_checkpoint_station_name', title: null, class: 'epd' }); // 
-        //22
+        collums.push({ field: 'outgoing_cars_outgoing_uz_document_cross_date', title: null, class: 'epd' }); // 
+        //23
         collums.push({ field: 'outgoing_cars_outgoing_uz_vagon_vesg', title: null, class: 'epd' });
         //
         collums.push({ field: 'outgoing_cars_outgoing_uz_vagon_u_tara', title: null, class: 'epd' });
@@ -7416,7 +7427,7 @@
                 '<tr>' +
                 '<th class="dt-right" > Всего:</th>' +
                 '<td class="dt-centr"></td>' +
-                '<th colspan="20" class="dt-right">ИТОГО:</th>' +
+                '<th colspan="21" class="dt-right">ИТОГО:</th>' +
                 '<td class="dt-centr"></td>' +
                 '<td class="dt-centr" colspan="29"></td>' +
                 '<td class="dt-centr"></td>' +
