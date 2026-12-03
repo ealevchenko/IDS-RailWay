@@ -27,7 +27,7 @@
     //var list_groups_cargo = [11,20];        // TODO: Список id групп груза с порожними вагонами
 
     var gruzp_min_value = 0.0;                      // Минимальное значение
-    var gruzp_max_value = 112.0;                    // Минимальное значение
+    var gruzp_max_value = 130.0;                    // Минимальное значение было 112
     var ves_tary_arc_min_value = 0.0;               // Минимальное значение
     var ves_tary_arc_max_value = 51.0;             // Минимальное значение;   
     var u_tara_min_value = 0.0;                     // Минимальное значение
