@@ -783,7 +783,7 @@
             fn_edit: function (result) {
                 this.out_clear();
                 this.action_refresh(function () {
-                    if (result && result.result > 0) {
+                    if (result && result.result >= 0) {
                         this.out_info(langView('tis_mess_ok_operation_edit_sostav', App.Langs));
                     } else {
                         this.out_info(langView('tis_mess_error_operation_edit_sostav', App.Langs));

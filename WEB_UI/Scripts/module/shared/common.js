@@ -3,7 +3,7 @@
 
     var App = window.App || {};
     var $ = window.jQuery;
-    App.RoleAdm = ['EUROPE\\ealevchenko', 'EUROPE\\ivshuba', 'EUROPE\\lvgubarenko', 'EUROPE\\nnlavrenko', 'EUROPE\\osnechaeva']; 
+    App.RoleAdm = ['UAKRR\\ealevchenko', 'UAKRR\\ivshuba', 'UAKRR\\nnlavrenko', 'UAKRR\\osnechaeva']; 
     App.URLApi = "https://krr-app-paweb01.europe.mittalco.com/IDSRW_API"; // продуктив
     App.URLIDSRW_UI = "https://krr-app-paweb01.europe.mittalco.com/IDSRW_UI"; // продуктив
     // App.URLIDSRW_UI = "https://krr-tst-padev02.uakrr.com/IDSRW_UI"; // продуктив

@@ -363,7 +363,7 @@ namespace WEB_UI.Controllers.api
                 if (res >= 0) {
                     IDS_WIR ids = new IDS_WIR();
                     ResultUpdateIDWagon result = ids.CalcUsageFeeOfIncomingSostav(value.id, value.change_user);
-                    res = result.result;
+                    res = res + result.result;
                 }
                 return res > 0 ? value.id : res;
             }
