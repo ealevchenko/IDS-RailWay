@@ -1,6 +1,8 @@
 use [KRR-PA-CNT-Railway]
 
-declare @num int = 29134921 -- Номер вагона для поиска и правки 
+ -- Номер вагона для поиска и правки 
+declare @num int = 63750061
+
 
 select N'СПРАВОЧНИК ПО ВАГОНУ'
 SELECT TOP (1000) [num]
